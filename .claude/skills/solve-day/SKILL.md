@@ -17,7 +17,7 @@ Arguments: `$ARGUMENTS` (year then day; default to the current year / day being 
 ## 2. Understand before coding
 
 - Restate the rules in 2–3 lines and note the edge cases (wrap-around, negatives, off-by-one, ties, large numbers → use `long`).
-- Save the puzzle's example input to `Inputs/Day<N>.example.txt` along with its expected answer.
+- Note the puzzle's example input and its expected answer (don't save it to a file).
 
 ## 3. Implement
 
@@ -27,9 +27,10 @@ Arguments: `$ARGUMENTS` (year then day; default to the current year / day being 
 
 ## 4. Verify on the example first
 
-- Temporarily point `Run()` at `Day<N>.example.txt` (or call the part functions with the example) and run
+- Temporarily call the part functions with the example input inline in `Run()` and run
   `dotnet run --project AdventOfCode`.
 - The output must match the expected example answer. If it doesn't, debug before touching the real input.
+- Once verified, remove the example checks so `Run()` prints only the final answers.
 
 ## 5. Run the real input
 

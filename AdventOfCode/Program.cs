@@ -14,7 +14,8 @@
 //AdventOfCode._2025.Day2.Run();
 //AdventOfCode._2025.Day3.Run();
 //AdventOfCode._2025.Day4.Run();
-AdventOfCode._2025.Day5.Run();
+//AdventOfCode._2025.Day5.Run();
 
 //2026
 //AdventOfCode._2026.Day1.Run();
+AdventOfCode._2026.Day2.Run();

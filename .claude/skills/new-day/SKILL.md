@@ -44,9 +44,8 @@ the next unsolved day number in that year's folder. Ask only if it's genuinely a
    }
    ```
 
-3. **Create input files** in `AdventOfCode/<year>/Inputs/` (create the folder if needed):
-   - `Day<N>.txt` — empty unless the user has given you their input.
-   - `Day<N>.example.txt` — empty unless you have the example from the puzzle text.
+3. **Create the input file** `AdventOfCode/<year>/Inputs/Day<N>.txt` (create the folder if needed) — empty unless
+   the user has given you their input. Don't create a `Day<N>.example.txt`.
 
 4. **Update `AdventOfCode/Program.cs`:** comment out whichever `Run()` line is currently active, then add
    `AdventOfCode._<year>.Day<N>.Run();` under a `//<year>` group (create the group at the bottom if it's a new year).

@@ -23,7 +23,8 @@ AdventOfCode/
   `input.Split(["\r\n", "\n"], StringSplitOptions.RemoveEmptyEntries)` (or `ReplaceLineEndings`) so it doesn't matter.
 - Part 1 and Part 2 live in the same class (e.g. `Part1(...)` / `Part2(...)` helpers called from `Run()`), printing both.
 - `Program.cs` keeps a commented-out line for every solved day, grouped by year; only the day being worked on is uncommented.
-- Example inputs from the puzzle text can go in `<year>/Inputs/DayN.example.txt`.
+- Don't create `DayN.example.txt` files. Verify examples by calling the part functions on the example input inline,
+  and remove those checks once verified so `Run()` prints only the final answers.
 
 ## Running
 
