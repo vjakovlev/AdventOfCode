@@ -28,12 +28,25 @@ namespace AdventOfCode._2026
                 for (var i = 0; i < code.Length && ok; i++)
                 {
                     var c = code[i];
-                    if (c == '?') continue;
+                    if (c == '?')
+                    {
+                        continue;
+                    }
+
                     var s = i % p;
-                    if (slots[s] == '\0') slots[s] = c;
-                    else if (slots[s] != c) ok = false;
+                    if (slots[s] == '\0')
+                    {
+                        slots[s] = c;
+                    }
+                    else if (slots[s] != c)
+                    {
+                        ok = false;
+                    }
                 }
-                if (ok) return p;
+                if (ok)
+                {
+                    return p;
+                }
             }
             return code.Length;
         }

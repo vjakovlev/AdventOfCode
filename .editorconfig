@@ -1,0 +1,6 @@
+root = true
+
+[*.cs]
+# Always use braces for if/else/for/foreach/while/using/lock bodies, even single statements
+csharp_prefer_braces = true:warning
+dotnet_diagnostic.IDE0011.severity = warning

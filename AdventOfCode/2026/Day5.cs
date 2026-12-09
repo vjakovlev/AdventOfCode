@@ -24,9 +24,15 @@ namespace AdventOfCode._2026
         private static Func<long, long> ParseButton(string label)
         {
             if (label == "oct")
+            {
                 return v => long.Parse(Convert.ToString(v, 8));
+            }
+
             if (label == "bksp")
+            {
                 return v => v / 10;
+            }
+
             if (label.StartsWith('*'))
             {
                 var a = long.Parse(label[1..]);
@@ -53,14 +59,22 @@ namespace AdventOfCode._2026
             {
                 var next = new HashSet<long>();
                 foreach (var v in frontier)
+                {
                     foreach (var b in buttons)
                     {
                         var r = b(v);
                         if (r > limit)
+                        {
                             r = v;
+                        }
+
                         if (seen.Add(r))
+                        {
                             next.Add(r);
+                        }
                     }
+                }
+
                 frontier = next;
             }
             return seen;

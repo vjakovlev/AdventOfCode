@@ -28,7 +28,10 @@ namespace AdventOfCode._2026
         {
             var pivots = Solve(Parse(lines));
             if (!pivots.TryGetValue(name, out var eq) || eq.Coefs.Count != 1)
+            {
                 return "undetermined";
+            }
+
             return $"{Math.Round(eq.X)},{Math.Round(eq.Y)}";
         }
 
@@ -74,8 +77,14 @@ namespace AdventOfCode._2026
         private static void Add(Equation eq, string name, decimal coef)
         {
             var value = eq.Coefs.GetValueOrDefault(name) + coef;
-            if (Math.Abs(value) < 1e-18m) eq.Coefs.Remove(name); // absorb decimal rounding noise
-            else eq.Coefs[name] = value;
+            if (Math.Abs(value) < 1e-18m)
+            {
+                eq.Coefs.Remove(name); // absorb decimal rounding noise
+            }
+            else
+            {
+                eq.Coefs[name] = value;
+            }
         }
 
         // Gauss-Jordan elimination on sparse rows. Returns pivot variable -> its reduced row;
@@ -89,23 +98,34 @@ namespace AdventOfCode._2026
                 // Eliminate existing pivot variables from the new row
                 string hit;
                 while ((hit = eq.Coefs.Keys.FirstOrDefault(pivots.ContainsKey)) != null)
+                {
                     Subtract(eq, pivots[hit], eq.Coefs[hit]);
+                }
 
                 if (eq.Coefs.Count == 0)
+                {
                     continue; // redundant (consistent duplicate)
+                }
 
                 // Normalize on a new pivot variable
                 var pivot = eq.Coefs.Keys.First();
                 var c = eq.Coefs[pivot];
                 foreach (var key in eq.Coefs.Keys.ToList())
+                {
                     eq.Coefs[key] /= c;
+                }
+
                 eq.X /= c;
                 eq.Y /= c;
 
                 // Eliminate the new pivot from all existing rows
                 foreach (var other in pivots.Values)
+                {
                     if (other.Coefs.TryGetValue(pivot, out var k))
+                    {
                         Subtract(other, eq, k);
+                    }
+                }
 
                 pivots[pivot] = eq;
             }
@@ -117,7 +137,10 @@ namespace AdventOfCode._2026
         private static void Subtract(Equation target, Equation source, decimal factor)
         {
             foreach (var (name, coef) in source.Coefs)
+            {
                 Add(target, name, -factor * coef);
+            }
+
             target.X -= factor * source.X;
             target.Y -= factor * source.Y;
         }

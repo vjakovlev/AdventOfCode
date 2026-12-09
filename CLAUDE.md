@@ -23,6 +23,17 @@ AdventOfCode/
   `input.Split(["\r\n", "\n"], StringSplitOptions.RemoveEmptyEntries)` (or `ReplaceLineEndings`) so it doesn't matter.
 - Part 1 and Part 2 live in the same class (e.g. `Part1(...)` / `Part2(...)` helpers called from `Run()`), printing both.
 - `Program.cs` keeps a commented-out line for every solved day, grouped by year; only the day being worked on is uncommented.
+- **Always use braces** for `if` / `else` / `for` / `foreach` / `while` / `do` / `using` / `lock` bodies, even
+  single statements, and never put the body on the same line as the condition. No `if (x) continue;` or
+  brace-less loops:
+  ```csharp
+  for (long p = start; p < end; p++)
+  {
+      sb.Append(LetterAt(seed, p));
+  }
+  ```
+  Enforced by `.editorconfig` (`csharp_prefer_braces`, IDE0011); fix existing violations with
+  `dotnet format style AdventOfCode.sln --diagnostics IDE0011 --severity warn`.
 - Don't create `DayN.example.txt` files. Verify examples by calling the part functions on the example input inline,
   and remove those checks once verified so `Run()` prints only the final answers.
 

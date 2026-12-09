@@ -30,7 +30,10 @@ namespace AdventOfCode._2026
         {
             var sb = new StringBuilder();
             for (long p = start - 1; p < start - 1 + length; p++)
+            {
                 sb.Append(LetterAt(seed, p));
+            }
+
             return sb.ToString();
         }
 
@@ -44,8 +47,15 @@ namespace AdventOfCode._2026
             {
                 // Smallest n with L0 + n(n+1)/2 > p
                 long n = (long)Math.Sqrt(2.0 * (p - l0));
-                while (n > 0 && LengthAfter(l0, n - 1) > p) n--;
-                while (LengthAfter(l0, n) <= p) n++;
+                while (n > 0 && LengthAfter(l0, n - 1) > p)
+                {
+                    n--;
+                }
+
+                while (LengthAfter(l0, n) <= p)
+                {
+                    n++;
+                }
 
                 long j = p - LengthAfter(l0, n - 1);
                 p = 2 * n - 2 - j;
